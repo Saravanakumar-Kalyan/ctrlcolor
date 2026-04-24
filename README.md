@@ -37,7 +37,7 @@ controlnet-colorization/
 
 1. **Clone or download the repository**
    ```bash
-   cd controlnet-colorization
+   cd ctrlcolor
    ```
 
 2. **Install dependencies**
