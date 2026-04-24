@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.1.0] - 2024
+## [0.1.0] - 2026
 
 ### Added
 - Initial project structure refactored from Jupyter notebooks
