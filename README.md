@@ -50,6 +50,52 @@ controlnet-colorization/
    pip install -e .
    ```
 
+## HuggingFace Authentication
+
+Since this project downloads pre-trained models from HuggingFace, you may need to authenticate, especially if accessing gated models or to avoid rate limiting.
+
+### Option 1: Using HuggingFace CLI (Recommended)
+
+1. **Create a token** at [https://huggingface.co/settings/tokens](https://huggingface.co/settings/tokens)
+   - Go to your HuggingFace account settings
+   - Create a new token with "read" access
+   - Copy the token
+
+2. **Authenticate using the CLI**
+   ```bash
+   huggingface-cli login
+   ```
+   - Paste your token when prompted
+   - Your credentials are saved locally
+
+### Option 2: Using Environment Variable
+
+Set the token as an environment variable before running training:
+
+**On Linux/macOS:**
+```bash
+export HF_TOKEN="your_token_here"
+accelerate launch --config_file config/accelerate_config.yaml src/train.py [args...]
+```
+
+**On Windows (PowerShell):**
+```powershell
+$env:HF_TOKEN="your_token_here"
+accelerate launch --config_file config/accelerate_config.yaml src/train.py [args...]
+```
+
+**On Windows (Command Prompt):**
+```cmd
+set HF_TOKEN=your_token_here
+accelerate launch --config_file config/accelerate_config.yaml src/train.py [args...]
+```
+
+### Why Authentication?
+
+- Some models may have access restrictions
+- Avoid rate limiting if downloading large models
+- Ensure consistent model access across training runs
+
 ## Quick Start
 
 ### Basic Training (1-channel L-condition)
