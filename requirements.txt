@@ -1,0 +1,11 @@
+accelerate
+diffusers==0.27.2
+transformers
+torch
+torchvision
+scikit-image
+opencv-python-headless
+pillow
+pandas
+tqdm
+safetensors
