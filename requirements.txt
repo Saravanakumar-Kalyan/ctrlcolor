@@ -9,3 +9,4 @@ pillow
 pandas
 tqdm
 safetensors
+gradio

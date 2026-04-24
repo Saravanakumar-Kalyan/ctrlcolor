@@ -239,6 +239,89 @@ outputs/controlnet-colorization/
 └── logs/                        # TensorBoard logs
 ```
 
+## Inference & Gradio Apps
+
+After training, you can run interactive Gradio applications to colorize images.
+
+### Basic Colorization App
+
+Run the basic 1-channel L-condition colorization interface:
+
+```bash
+python scripts/app_base.py \
+  --controlnet_path="outputs/controlnet-colorization/final_model/controlnet" \
+  --base_model_id="runwayml/stable-diffusion-v1-5" \
+  --device="cuda" \
+  --resolution=512
+```
+
+**Features:**
+- Upload a grayscale or color image
+- Enter a descriptive prompt
+- Adjust inference steps and guidance scale
+- Get colorized output
+
+### Stroke-Guided Colorization App
+
+Run the interactive stroke-guided colorization (5-channel input):
+
+```bash
+python scripts/app_strokes.py \
+  --controlnet_path="outputs/controlnet-colorization/final_model/controlnet" \
+  --base_model_id="runwayml/stable-diffusion-v1-5" \
+  --device="cuda" \
+  --resolution=512
+```
+
+**Features:**
+- Upload a base image
+- Draw colored strokes on the canvas to guide colorization
+- Specify regions with custom colors
+- Text prompt for overall style control
+
+### Deformable Convolution App
+
+Run the advanced deformable convolution variant:
+
+```bash
+python scripts/app_deformable.py \
+  --controlnet_path="outputs/controlnet-colorization/final_model" \
+  --base_model_id="nota-ai/bk-sdm-tiny" \
+  --device="cuda" \
+  --resolution=512
+```
+
+**Features:**
+- Better handling of complex color boundaries
+- Improved quality for detailed images
+- Learnable spatial offsets for adaptive convolutions
+
+### App Command-line Arguments
+
+All apps support these arguments:
+
+- `--controlnet_path`: Path to trained ControlNet checkpoint (required)
+- `--base_model_id`: Base model ID from HuggingFace (default: varies by app)
+- `--device`: Device to run on: `cuda` or `cpu` (default: auto-detect)
+- `--resolution`: Input resolution (default: 512)
+- `--share`: Create a public share link for the app
+
+### Example Usage
+
+**Create a public share link:**
+```bash
+python scripts/app_base.py \
+  --controlnet_path="outputs/my-model/final_model/controlnet" \
+  --share
+```
+
+**Run on CPU (slower but no GPU needed):**
+```bash
+python scripts/app_base.py \
+  --controlnet_path="outputs/my-model/final_model/controlnet" \
+  --device="cpu"
+```
+
 ## Troubleshooting
 
 ### Out of Memory
